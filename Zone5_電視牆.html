@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>ZONE 5 · 電視牆 · POWER COUPLE LIVE</title>
+<style>
+/* ══════════════════════════════════════
+   POWER DNA — TV WALL  250×150 cm
+   Design base: 1920×1152 px (5:3)
+══════════════════════════════════════ */
+:root {
+  --black:  #0A0A0A;
+  --yellow: #C5D400;
+  --blue:   #0066CC;
+  --blue2:  #0088FF;
+  --green:  #00DD88;
+  --red:    #FF5555;
+  --purple: #AA88FF;
+  --gray:   #3A3A3A;
+  --white:  #FFFFFF;
+  --bg:     #050810;
+  --panel:  rgba(255,255,255,0.04);
+  --border: rgba(197,212,0,0.2);
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body {
+  width:100%; height:100%; overflow:hidden;
+  background:var(--bg); color:var(--white);
+  font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── DNA PARTICLE BG ── */
+#dna-canvas {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+}
+
+/* ── MAIN LAYOUT ── */
+#layout {
+  position:relative; z-index:10;
+  width:100vw; height:100vh;
+  display:grid;
+  grid-template-columns: 36% 34% 30%;
+  grid-template-rows: 1fr 80px;
+}
+
+/* ══════════════════════════════════════
+   HEADER BAR
+══════════════════════════════════════ */
+#header {
+  position:fixed; top:0; left:0; right:0;
+  height:56px; z-index:200;
+  display:flex; align-items:center;
+  padding:0 40px;
+  background:linear-gradient(180deg, rgba(5,8,16,0.95) 0%, transparent 100%);
+  border-bottom:1px solid rgba(197,212,0,0.15);
+}
+#header .zone-tag {
+  font-size:10px; letter-spacing:4px; color:var(--yellow);
+  font-weight:700; opacity:0.8;
+}
+#header .title {
+  font-size:14px; letter-spacing:2px; color:var(--white);
+  margin-left:24px; opacity:0.9;
+}
+#header .live-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--green); margin-left:auto; margin-right:8px;
+  animation:pulse-dot 1.5s ease-in-out infinite;
+}
+#header .live-label {
+  font-size:11px; letter-spacing:2px; color:var(--green); font-weight:700;
+}
+#header .clock {
+  font-size:13px; color:rgba(255,255,255,0.5);
+  margin-left:24px; font-variant-numeric:tabular-nums;
+}
+
+@keyframes pulse-dot {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.4; transform:scale(0.8); }
+}
+
+/* ══════════════════════════════════════
+   COLUMN A — MAP
+══════════════════════════════════════ */
+#col-map {
+  grid-column:1; grid-row:1;
+  padding:72px 20px 20px 32px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+#map-title {
+  font-size:11px; letter-spacing:3px; color:var(--yellow);
+  font-weight:700; margin-bottom:12px; opacity:0.8;
+}
+#taiwan-map-wrap {
+  position:relative; width:100%; flex:1;
+  display:flex; align-items:center; justify-content:center;
+}
+#taiwan-svg {
+  width:100%; height:100%; max-height:calc(100vh - 200px);
+  object-fit:contain;
+}
+
+/* City label cards */
+.city-card {
+  position:absolute; display:flex; align-items:center; gap:8px;
+  background:rgba(5,8,16,0.85); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; padding:6px 12px; pointer-events:none;
+  transition:all 0.5s;
+}
+.city-card.glow { border-color:var(--yellow); box-shadow:0 0 16px rgba(197,212,0,0.3); }
+.city-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.city-name { font-size:11px; letter-spacing:1px; }
+.city-mw   { font-size:10px; color:var(--yellow); font-weight:700; margin-left:4px; }
+
+/* ══════════════════════════════════════
+   COLUMN B — CENTER COUNTER
+══════════════════════════════════════ */
+#col-center {
+  grid-column:2; grid-row:1;
+  padding:60px 20px 20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:0;
+}
+
+.center-label {
+  font-size:10px; letter-spacing:4px; color:rgba(255,255,255,0.4);
+  font-weight:700; margin-bottom:8px;
+}
+
+/* Giant MW number */
+#mw-display {
+  font-size:clamp(64px,9vw,140px);
+  font-weight:900; letter-spacing:-2px;
+  background:linear-gradient(135deg, var(--yellow) 0%, var(--blue2) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1; text-align:center;
+  font-variant-numeric:tabular-nums;
+  transition:all 0.4s ease;
+  filter:drop-shadow(0 0 30px rgba(197,212,0,0.25));
+}
+#mw-unit {
+  font-size:clamp(18px,2.5vw,36px); letter-spacing:4px;
+  color:var(--yellow); font-weight:700; margin-top:4px;
+  text-align:center;
+}
+
+.center-divider {
+  width:80px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--yellow), transparent);
+  margin:24px auto;
+}
+
+/* Plays counter */
+#plays-row {
+  display:flex; gap:40px; align-items:center; justify-content:center;
+  margin-bottom:24px;
+}
+.stat-box {
+  text-align:center;
+}
+.stat-num {
+  font-size:clamp(28px,4vw,56px); font-weight:900;
+  color:var(--white); font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.stat-label {
+  font-size:10px; letter-spacing:2px;
+  color:rgba(255,255,255,0.4); margin-top:4px;
+}
+
+/* Tagline */
+#tagline {
+  font-size:clamp(13px,1.4vw,20px); letter-spacing:3px;
+  color:rgba(255,255,255,0.7); text-align:center;
+  line-height:1.8; margin-top:4px;
+}
+#tagline span { color:var(--yellow); }
+
+/* City breakdown bars */
+#city-bars {
+  width:100%; max-width:340px; margin-top:28px;
+}
+.city-bar-row {
+  display:flex; align-items:center; gap:8px; margin-bottom:8px;
+}
+.city-bar-name { font-size:10px; width:70px; color:rgba(255,255,255,0.6); text-align:right; flex-shrink:0; }
+.city-bar-track {
+  flex:1; height:6px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden;
+}
+.city-bar-fill {
+  height:100%; border-radius:3px; transition:width 1s ease;
+}
+.city-bar-pct { font-size:9px; width:32px; color:var(--yellow); text-align:right; font-weight:700; }
+
+/* ══════════════════════════════════════
+   COLUMN C — RANKING
+══════════════════════════════════════ */
+#col-rank {
+  grid-column:3; grid-row:1;
+  padding:72px 28px 20px 16px;
+  display:flex; flex-direction:column;
+}
+#rank-title {
+  font-size:10px; letter-spacing:3px; color:var(--yellow);
+  font-weight:700; margin-bottom:16px;
+}
+.rank-subtitle {
+  font-size:9px; letter-spacing:1px; color:rgba(255,255,255,0.3); margin-bottom:20px;
+}
+
+.rank-item {
+  display:flex; align-items:center; gap:12px;
+  background:var(--panel); border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px; padding:12px 14px; margin-bottom:10px;
+  transition:all 0.5s; position:relative; overflow:hidden;
+}
+.rank-item:first-child { border-color:rgba(197,212,0,0.3); }
+.rank-item:first-child::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(197,212,0,0.05) 0%, transparent 60%);
+  pointer-events:none;
+}
+.rank-num {
+  font-size:22px; font-weight:900; line-height:1;
+  width:28px; flex-shrink:0; text-align:center;
+}
+.rank-num.gold   { color:var(--yellow); }
+.rank-num.silver { color:#AAB0BB; }
+.rank-num.bronze { color:#CD7F32; }
+.rank-num.plain  { color:rgba(255,255,255,0.3); }
+.rank-info { flex:1; min-width:0; }
+.rank-combo {
+  font-size:12px; font-weight:700; letter-spacing:1px;
+  color:var(--white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.rank-combo-en {
+  font-size:9px; color:rgba(255,255,255,0.3); letter-spacing:1px; margin-top:2px;
+}
+.rank-count {
+  font-size:11px; color:var(--yellow); font-weight:700;
+  text-align:right; white-space:nowrap;
+}
+.rank-count-label {
+  font-size:8px; color:rgba(255,255,255,0.3); text-align:right;
+}
+
+/* Power couple badge */
+.pc-badge {
+  background:linear-gradient(135deg, var(--yellow), var(--blue2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-size:9px; font-weight:700; letter-spacing:2px;
+  margin-top:20px; text-align:center;
+}
+
+/* Recent plays */
+#recent-plays {
+  margin-top:auto; padding-top:12px;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+#recent-title {
+  font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.3);
+  margin-bottom:8px;
+}
+.recent-item {
+  display:flex; align-items:center; gap:8px;
+  padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.04);
+  animation:fadeInUp 0.4s ease;
+}
+.recent-city-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.recent-text { font-size:10px; color:rgba(255,255,255,0.5); flex:1; }
+.recent-mw   { font-size:9px; color:var(--yellow); font-weight:700; }
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   BOTTOM TICKER
+══════════════════════════════════════ */
+#ticker-bar {
+  grid-column:1/4; grid-row:2;
+  background:rgba(197,212,0,0.07);
+  border-top:1px solid rgba(197,212,0,0.2);
+  display:flex; align-items:center;
+  overflow:hidden; position:relative;
+}
+#ticker-track {
+  display:flex; align-items:center;
+  white-space:nowrap;
+  animation:ticker-scroll 60s linear infinite;
+}
+.ticker-item {
+  font-size:13px; letter-spacing:2px; color:rgba(255,255,255,0.7);
+  padding:0 60px;
+}
+.ticker-item strong { color:var(--yellow); }
+.ticker-sep {
+  color:var(--yellow); opacity:0.4; font-size:18px;
+  padding:0 20px;
+}
+
+@keyframes ticker-scroll {
+  0%   { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+/* ══════════════════════════════════════
+   FLASH UPDATE EFFECT
+══════════════════════════════════════ */
+.flash-ring {
+  position:fixed; inset:0; pointer-events:none; z-index:500;
+  border:3px solid var(--yellow); opacity:0;
+  animation:none;
+}
+.flash-ring.flash {
+  animation:flash-anim 0.6s ease forwards;
+}
+@keyframes flash-anim {
+  0%   { opacity:0.8; }
+  100% { opacity:0; }
+}
+
+/* Connection status */
+#conn-status {
+  position:fixed; bottom:90px; right:20px;
+  font-size:9px; letter-spacing:1px;
+  color:rgba(255,255,255,0.2); z-index:300;
+}
+
+/* ── Glow pulse on new data ── */
+@keyframes count-pop {
+  0%   { transform:scale(1); }
+  50%  { transform:scale(1.06); filter:drop-shadow(0 0 40px rgba(197,212,0,0.6)); }
+  100% { transform:scale(1); }
+}
+.pop { animation:count-pop 0.5s ease; }
+</style>
+</head>
+<body>
+
+<!-- DNA Background Canvas -->
+<canvas id="dna-canvas"></canvas>
+
+<!-- Flash ring on new play -->
+<div class="flash-ring" id="flash-ring"></div>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="zone-tag">ZONE 5 · 台電能源展 2026</div>
+  <div class="title">POWER COUPLE LIVE · 電力決策即時看板</div>
+  <div class="live-dot"></div>
+  <div class="live-label">LIVE</div>
+  <div class="clock" id="clock">--:--:--</div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div id="layout">
+
+  <!-- ── COLUMN A: Taiwan Map ── -->
+  <div id="col-map">
+    <div id="map-title">▶ 城市電力選址分佈</div>
+    <div id="taiwan-map-wrap">
+      <svg id="taiwan-svg" viewBox="0 0 320 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- City glow filters -->
+          <filter id="glow-north" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-central" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-south" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-east" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <radialGradient id="glow-grad-north" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF5555" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#FF5555" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow-grad-central" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0088FF" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#0088FF" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow-grad-south" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#C5D400" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C5D400" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow-grad-east" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#AA88FF" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#AA88FF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Taiwan island silhouette (simplified) -->
+        <path d="M155,30 L175,38 L195,55 L210,80 L218,110 L220,145 L215,178
+                 L208,210 L195,240 L185,265 L175,290 L165,320 L150,350
+                 L138,370 L125,380 L112,375 L100,360 L92,340 L88,315
+                 L85,285 L87,255 L90,225 L95,195 L100,165 L105,138
+                 L108,110 L112,85 L120,62 L135,44 Z"
+              fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+
+        <!-- Grid lines -->
+        <line x1="80" y1="170" x2="230" y2="170" stroke="rgba(197,212,0,0.08)" stroke-width="0.5" stroke-dasharray="4,6"/>
+        <line x1="80" y1="270" x2="230" y2="270" stroke="rgba(197,212,0,0.08)" stroke-width="0.5" stroke-dasharray="4,6"/>
+        <line x1="80" y1="330" x2="230" y2="330" stroke="rgba(197,212,0,0.08)" stroke-width="0.5" stroke-dasharray="4,6"/>
+
+        <!-- Glow halos (radius controlled by JS) -->
+        <circle id="halo-north"   cx="148" cy="100" r="0" fill="url(#glow-grad-north)"   opacity="0.7"/>
+        <circle id="halo-central" cx="142" cy="230" r="0" fill="url(#glow-grad-central)" opacity="0.7"/>
+        <circle id="halo-south"   cx="130" cy="320" r="0" fill="url(#glow-grad-south)"   opacity="0.7"/>
+        <circle id="halo-east"    cx="195" cy="230" r="0" fill="url(#glow-grad-east)"    opacity="0.7"/>
+
+        <!-- Pulse rings (animated) -->
+        <circle id="ring-north"   cx="148" cy="100" r="0" fill="none" stroke="#FF5555" stroke-width="1" opacity="0"/>
+        <circle id="ring-central" cx="142" cy="230" r="0" fill="none" stroke="#0088FF" stroke-width="1" opacity="0"/>
+        <circle id="ring-south"   cx="130" cy="320" r="0" fill="none" stroke="#C5D400" stroke-width="1" opacity="0"/>
+        <circle id="ring-east"    cx="195" cy="230" r="0" fill="none" stroke="#AA88FF" stroke-width="1" opacity="0"/>
+
+        <!-- City dots (size controlled by JS) -->
+        <circle id="dot-north"   cx="148" cy="100" r="6" fill="#FF5555" filter="url(#glow-north)"/>
+        <circle id="dot-central" cx="142" cy="230" r="6" fill="#0088FF" filter="url(#glow-central)"/>
+        <circle id="dot-south"   cx="130" cy="320" r="6" fill="#C5D400" filter="url(#glow-south)"/>
+        <circle id="dot-east"    cx="195" cy="230" r="6" fill="#AA88FF" filter="url(#glow-east)"/>
+
+        <!-- City labels -->
+        <text x="160" y="97"  fill="#FF5555" font-size="10" font-weight="700" letter-spacing="1">北部・桃園</text>
+        <text x="154" y="227" fill="#0088FF" font-size="10" font-weight="700" letter-spacing="1">中部・台中</text>
+        <text x="70"  y="317" fill="#C5D400" font-size="10" font-weight="700" letter-spacing="1">南部・高雄</text>
+        <text x="200" y="246" fill="#AA88FF" font-size="10" font-weight="700" letter-spacing="1">東部・花蓮</text>
+
+        <!-- MW labels (updated by JS) -->
+        <text id="mw-north"   x="160" y="109" fill="#FF5555" font-size="8" opacity="0.8">0 MW</text>
+        <text id="mw-central" x="154" y="239" fill="#0088FF" font-size="8" opacity="0.8">0 MW</text>
+        <text id="mw-south"   x="70"  y="329" fill="#C5D400" font-size="8" opacity="0.8">0 MW</text>
+        <text id="mw-east"    x="200" y="258" fill="#AA88FF" font-size="8" opacity="0.8">0 MW</text>
+
+        <!-- Connection lines between cities -->
+        <line x1="148" y1="100" x2="142" y2="230" stroke="rgba(255,255,255,0.05)" stroke-width="0.8" stroke-dasharray="3,5"/>
+        <line x1="142" y1="230" x2="130" y2="320" stroke="rgba(255,255,255,0.05)" stroke-width="0.8" stroke-dasharray="3,5"/>
+        <line x1="142" y1="230" x2="195" y2="230" stroke="rgba(255,255,255,0.05)" stroke-width="0.8" stroke-dasharray="3,5"/>
+
+        <!-- Power flow particles (animated via JS) -->
+        <circle id="flow1" r="2.5" fill="var(--yellow)" opacity="0.8"/>
+        <circle id="flow2" r="2"   fill="var(--blue2)"  opacity="0.6"/>
+      </svg>
+
+      <!-- Floating city stats -->
+      <div class="city-card" id="card-north" style="top:12%;left:5%">
+        <div class="city-dot" style="background:#FF5555"></div>
+        <span class="city-name">北部</span>
+        <span class="city-mw" id="card-mw-north">0 MW</span>
+      </div>
+      <div class="city-card" id="card-east" style="top:40%;right:2%">
+        <div class="city-dot" style="background:#AA88FF"></div>
+        <span class="city-name">東部</span>
+        <span class="city-mw" id="card-mw-east">0 MW</span>
+      </div>
+      <div class="city-card" id="card-central" style="top:44%;left:2%">
+        <div class="city-dot" style="background:#0088FF"></div>
+        <span class="city-name">中部</span>
+        <span class="city-mw" id="card-mw-central">0 MW</span>
+      </div>
+      <div class="city-card" id="card-south" style="bottom:10%;left:5%">
+        <div class="city-dot" style="background:#C5D400"></div>
+        <span class="city-name">南部</span>
+        <span class="city-mw" id="card-mw-south">0 MW</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COLUMN B: Center Counters ── -->
+  <div id="col-center">
+    <div class="center-label">展期累積發電量</div>
+    <div id="mw-display">0</div>
+    <div id="mw-unit">MW · 千瓩</div>
+
+    <div class="center-divider"></div>
+
+    <div id="plays-row">
+      <div class="stat-box">
+        <div class="stat-num" id="plays-num">0</div>
+        <div class="stat-label">參與人次</div>
+      </div>
+      <div style="width:1px; height:40px; background:rgba(255,255,255,0.1)"></div>
+      <div class="stat-box">
+        <div class="stat-num" id="today-num">0</div>
+        <div class="stat-label">今日人次</div>
+      </div>
+      <div style="width:1px; height:40px; background:rgba(255,255,255,0.1)"></div>
+      <div class="stat-box">
+        <div class="stat-num" id="carbon-num">0</div>
+        <div class="stat-label">碳減量 (萬噸)</div>
+      </div>
+    </div>
+
+    <div id="tagline">
+      電網，是城市<span>最看不見</span>的競爭力<br>
+      <span style="font-size:0.75em;opacity:0.7;">先有電，才有城</span>
+    </div>
+
+    <!-- City percentage bars -->
+    <div id="city-bars">
+      <div class="city-bar-row">
+        <div class="city-bar-name">北部・桃園</div>
+        <div class="city-bar-track"><div class="city-bar-fill" id="bar-north" style="width:0%;background:#FF5555"></div></div>
+        <div class="city-bar-pct" id="pct-north">0%</div>
+      </div>
+      <div class="city-bar-row">
+        <div class="city-bar-name">中部・台中</div>
+        <div class="city-bar-track"><div class="city-bar-fill" id="bar-central" style="width:0%;background:#0088FF"></div></div>
+        <div class="city-bar-pct" id="pct-central">0%</div>
+      </div>
+      <div class="city-bar-row">
+        <div class="city-bar-name">南部・高雄</div>
+        <div class="city-bar-track"><div class="city-bar-fill" id="bar-south" style="width:0%;background:#C5D400"></div></div>
+        <div class="city-bar-pct" id="pct-south">0%</div>
+      </div>
+      <div class="city-bar-row">
+        <div class="city-bar-name">東部・花蓮</div>
+        <div class="city-bar-track"><div class="city-bar-fill" id="bar-east" style="width:0%;background:#AA88FF"></div></div>
+        <div class="city-bar-pct" id="pct-east">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COLUMN C: Ranking ── -->
+  <div id="col-rank">
+    <div id="rank-title">▶ POWER COUPLE 人氣排行</div>
+    <div class="rank-subtitle">展期最受歡迎電力配對組合</div>
+
+    <div id="rank-list">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="pc-badge">⚡ POWER COUPLE · 找到你的最強組合</div>
+
+    <div id="recent-plays">
+      <div id="recent-title">▶ 最新參與</div>
+      <div id="recent-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TICKER BAR ── -->
+  <div id="ticker-bar">
+    <div id="ticker-track">
+      <!-- Populated by JS, doubled for infinite loop -->
+    </div>
+  </div>
+
+</div>
+
+<!-- Connection status -->
+<div id="conn-status">● OFFLINE MODE</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════ */
+var FIREBASE_URL = 'https://your-project-default-rtdb.firebaseio.com';
+var USE_FIREBASE = false;   // ← 上線後改為 true
+var REFRESH_MS   = 15000;   // 每 15 秒自動刷新
+
+/* ═══════════════════════════════════════════
+   DATA STORE
+═══════════════════════════════════════════ */
+var state = {
+  total_mw:    0,
+  total_plays: 0,
+  today_plays: 0,
+  city_counts: { north:0, central:0, south:0, east:0 },
+  city_mw:     { north:0, central:0, south:0, east:0 },
+  combo_counts: {},
+  recent: []
+};
+
+var CITY_COLORS = {
+  north:'#FF5555', central:'#0088FF', south:'#C5D400', east:'#AA88FF'
+};
+var CITY_NAMES = {
+  north:'北部・桃園', central:'中部・台中', south:'南部・高雄', east:'東部・花蓮'
+};
+
+var POWER_NAMES = {
+  solar:'太陽能', wind:'離岸風電', hydro:'水力',
+  storage:'儲能系統', gas:'天然氣', vpp:'VPP虛擬電廠'
+};
+
+var COMBO_NAMES = {
+  'solar+wind':'日風共生',    'solar+hydro':'陽光活水',  'solar+storage':'光儲一體',
+  'solar+gas':'光氣協作',     'solar+vpp':'光網共振',    'wind+hydro':'風水相濟',
+  'wind+storage':'風儲平衡',  'wind+gas':'風氣互補',      'wind+vpp':'風網聯動',
+  'hydro+storage':'水儲深潛', 'hydro+gas':'水氣共節',    'hydro+vpp':'水網智聯',
+  'storage+gas':'儲氣協調',   'storage+vpp':'儲網共融',   'gas+vpp':'氣網轉型'
+};
+
+/* ═══════════════════════════════════════════
+   DEMO DATA (when Firebase is off)
+═══════════════════════════════════════════ */
+function loadDemoData() {
+  state.total_mw    = 47350;
+  state.total_plays = 183;
+  state.today_plays = 47;
+  state.city_counts = { north:38, central:52, south:61, east:32 };
+  state.city_mw     = { north:6840, central:11700, south:18300, east:10510 };
+  state.combo_counts = {
+    'solar+wind':28,  'solar+storage':22, 'wind+storage':18,
+    'hydro+vpp':14,   'solar+vpp':12,     'wind+vpp':11,
+    'storage+vpp':9,  'hydro+storage':8,  'solar+hydro':7,
+    'wind+hydro':6,   'solar+gas':5,      'gas+vpp':4,
+    'hydro+gas':3,    'wind+gas':3,       'storage+gas':2
+  };
+  state.recent = [
+    { city:'south',   power1:'solar',   power2:'wind',    mw:1150 },
+    { city:'central', power1:'wind',    power2:'storage', mw:950  },
+    { city:'north',   power1:'solar',   power2:'vpp',     mw:850  },
+    { city:'east',    power1:'hydro',   power2:'storage', mw:750  },
+    { city:'south',   power1:'solar',   power2:'storage', mw:800  }
+  ];
+  renderAll();
+}
+
+/* ═══════════════════════════════════════════
+   FIREBASE FETCH
+═══════════════════════════════════════════ */
+function fbGet(path) {
+  return fetch(FIREBASE_URL + path + '.json').then(function(r){ return r.json(); });
+}
+
+var lastPlayCount = 0;
+
+function refreshData() {
+  if (!USE_FIREBASE) return;
+
+  Promise.all([
+    fbGet('/stats'),
+    fbGet('/plays')
+  ]).then(function(results) {
+    var stats  = results[0] || {};
+    var plays  = results[1] || {};
+
+    var today = new Date().toISOString().slice(0,10).replace(/-/g,'');
+
+    state.total_mw    = stats.total_mw    || 0;
+    state.total_plays = stats.total_plays || 0;
+    state.today_plays = stats['today_plays_' + today] || 0;
+
+    // Reset aggregates
+    state.city_counts  = { north:0, central:0, south:0, east:0 };
+    state.city_mw      = { north:0, central:0, south:0, east:0 };
+    state.combo_counts = {};
+    state.recent       = [];
+
+    // Tally plays
+    var allPlays = Object.values(plays);
+    allPlays.forEach(function(p) {
+      if (!p || !p.city) return;
+      state.city_counts[p.city]  = (state.city_counts[p.city]  || 0) + 1;
+      state.city_mw[p.city]      = (state.city_mw[p.city]      || 0) + (p.mw || 0);
+
+      var key = [p.power1, p.power2].sort().join('+');
+      state.combo_counts[key] = (state.combo_counts[key] || 0) + 1;
+    });
+
+    // Recent 5
+    state.recent = allPlays.slice(-5).reverse().map(function(p) {
+      return { city:p.city, power1:p.power1, power2:p.power2, mw:p.mw||0 };
+    });
+
+    // Flash on new play
+    if (state.total_plays > lastPlayCount && lastPlayCount > 0) {
+      triggerFlash();
+    }
+    lastPlayCount = state.total_plays;
+
+    renderAll();
+    document.getElementById('conn-status').textContent = '● LIVE · Firebase';
+    document.getElementById('conn-status').style.color = 'rgba(0,221,136,0.5)';
+
+  }).catch(function(err) {
+    console.warn('Firebase error:', err);
+    document.getElementById('conn-status').textContent = '● 連線中斷';
+  });
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function animateCount(el, target) {
+  var start = parseInt(el.textContent.replace(/,/g,'')) || 0;
+  if (start === target) return;
+  var steps = 30;
+  var diff  = target - start;
+  var step  = 0;
+  function tick() {
+    step++;
+    var val = Math.round(start + diff * (step / steps));
+    el.textContent = val.toLocaleString();
+    if (step < steps) requestAnimationFrame(tick);
+    else el.textContent = target.toLocaleString();
+  }
+  requestAnimationFrame(tick);
+}
+
+function renderAll() {
+  // MW counter
+  var mwEl = document.getElementById('mw-display');
+  animateCount(mwEl, state.total_mw);
+  mwEl.classList.remove('pop');
+  void mwEl.offsetWidth;
+  mwEl.classList.add('pop');
+
+  animateCount(document.getElementById('plays-num'),   state.total_plays);
+  animateCount(document.getElementById('today-num'),   state.today_plays);
+  animateCount(document.getElementById('carbon-num'),  Math.round(state.total_mw * 0.000494 * 10) / 10);
+
+  // City bars + SVG dots
+  var total = state.total_plays || 1;
+  ['north','central','south','east'].forEach(function(k) {
+    var pct = Math.round((state.city_counts[k] || 0) / total * 100);
+    var mw  = state.city_mw[k] || 0;
+
+    document.getElementById('bar-' + k).style.width = pct + '%';
+    document.getElementById('pct-' + k).textContent  = pct + '%';
+
+    // SVG dot size (min 6, max 28 based on count)
+    var r = Math.min(28, 6 + (state.city_counts[k] || 0) * 0.18);
+    var dot = document.getElementById('dot-' + k);
+    if (dot) dot.setAttribute('r', r);
+
+    var halo = document.getElementById('halo-' + k);
+    if (halo) halo.setAttribute('r', r * 3.5);
+
+    // MW text on map
+    var mwLabel = document.getElementById('mw-' + k);
+    if (mwLabel) mwLabel.textContent = mw.toLocaleString() + ' MW';
+
+    // Card MW
+    var cardMw = document.getElementById('card-mw-' + k);
+    if (cardMw) cardMw.textContent = mw.toLocaleString() + ' MW';
+
+    // Glow card if dominant
+    var card = document.getElementById('card-' + k);
+    if (card) {
+      if (pct >= 30) card.classList.add('glow');
+      else card.classList.remove('glow');
+    }
+  });
+
+  // Ranking
+  renderRanking();
+
+  // Recent
+  renderRecent();
+
+  // Ticker
+  buildTicker();
+}
+
+function renderRanking() {
+  var sorted = Object.entries(state.combo_counts)
+    .sort(function(a,b){ return b[1]-a[1]; })
+    .slice(0, 7);
+
+  var medals = ['gold','silver','bronze','plain','plain','plain','plain'];
+  var rankNums = ['1','2','3','4','5','6','7'];
+
+  var html = sorted.map(function(entry, i) {
+    var key   = entry[0];
+    var count = entry[1];
+    var parts = key.split('+');
+    var nameZh = COMBO_NAMES[key] || (POWER_NAMES[parts[0]] + ' + ' + POWER_NAMES[parts[1]]);
+    var nameEn = (POWER_NAMES[parts[0]]||parts[0]) + ' × ' + (POWER_NAMES[parts[1]]||parts[1]);
+    var pct = Math.round(count / (state.total_plays || 1) * 100);
+
+    return '<div class="rank-item">' +
+      '<div class="rank-num ' + medals[i] + '">' + rankNums[i] + '</div>' +
+      '<div class="rank-info">' +
+        '<div class="rank-combo">' + nameZh + '</div>' +
+        '<div class="rank-combo-en">' + nameEn + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="rank-count">' + count + ' 次</div>' +
+        '<div class="rank-count-label">' + pct + '%</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('rank-list').innerHTML = html || '<div style="color:rgba(255,255,255,0.2);font-size:12px;padding:12px">等待參與者…</div>';
+}
+
+function renderRecent() {
+  if (!state.recent.length) return;
+  var html = state.recent.slice(0,5).map(function(p) {
+    var comboKey = [p.power1, p.power2].sort().join('+');
+    var combo    = COMBO_NAMES[comboKey] || '電力配對';
+    var city     = CITY_NAMES[p.city] || p.city;
+    var color    = CITY_COLORS[p.city] || '#fff';
+    return '<div class="recent-item">' +
+      '<div class="recent-city-dot" style="background:' + color + '"></div>' +
+      '<div class="recent-text">' + city + ' · ' + combo + '</div>' +
+      '<div class="recent-mw">+' + (p.mw||0).toLocaleString() + ' MW</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('recent-list').innerHTML = html;
+}
+
+function buildTicker() {
+  var items = [
+    '🏭 展期累積 <strong>' + state.total_mw.toLocaleString() + ' MW</strong> 電力',
+    '👥 共 <strong>' + state.total_plays + '</strong> 位參與者完成電力決策',
+    '🌱 碳減量估算 <strong>' + (Math.round(state.total_mw * 0.000494 * 10)/10) + ' 萬噸</strong>',
+    '⚡ 電網，是城市最看不見的競爭力',
+    '🔋 先有電，才有城',
+    '📍 南部・高雄 獲得最多人選擇',
+    '🤝 POWER COUPLE · 找到你城市的最強電力組合',
+    '🌐 台電 2026 · 電力就是城市競爭力',
+    '📊 今日已有 <strong>' + state.today_plays + '</strong> 人參與',
+    '🚀 AI 資料中心 × 強韌電網 = 未來城市競爭力'
+  ];
+
+  var itemsHtml = items.map(function(t) {
+    return '<span class="ticker-item">' + t + '</span><span class="ticker-sep">／</span>';
+  }).join('');
+
+  // Double for seamless loop
+  var track = document.getElementById('ticker-track');
+  track.innerHTML = itemsHtml + itemsHtml;
+}
+
+/* ═══════════════════════════════════════════
+   FLASH EFFECT
+═══════════════════════════════════════════ */
+function triggerFlash() {
+  var ring = document.getElementById('flash-ring');
+  ring.classList.remove('flash');
+  void ring.offsetWidth;
+  ring.classList.add('flash');
+}
+
+/* ═══════════════════════════════════════════
+   SVG POWER FLOW ANIMATION
+═══════════════════════════════════════════ */
+var flowT = 0;
+var flowPaths = [
+  { x1:148, y1:100, x2:142, y2:230 },   // north→central
+  { x1:142, y1:230, x2:130, y2:320 },   // central→south
+  { x1:142, y1:230, x2:195, y2:230 }    // central→east
+];
+
+function animateFlow() {
+  flowT = (flowT + 0.008) % 1;
+  var t2 = (flowT + 0.5) % 1;
+
+  var p0 = flowPaths[0];
+  var f1 = document.getElementById('flow1');
+  if (f1) {
+    f1.setAttribute('cx', p0.x1 + (p0.x2 - p0.x1) * flowT);
+    f1.setAttribute('cy', p0.y1 + (p0.y2 - p0.y1) * flowT);
+  }
+
+  var p1 = flowPaths[1];
+  var f2 = document.getElementById('flow2');
+  if (f2) {
+    f2.setAttribute('cx', p1.x1 + (p1.x2 - p1.x1) * t2);
+    f2.setAttribute('cy', p1.y1 + (p1.y2 - p1.y1) * t2);
+  }
+
+  requestAnimationFrame(animateFlow);
+}
+
+/* ═══════════════════════════════════════════
+   PULSE RINGS
+═══════════════════════════════════════════ */
+var ringData = {
+  north:   { cx:148, cy:100, color:'#FF5555' },
+  central: { cx:142, cy:230, color:'#0088FF' },
+  south:   { cx:130, cy:320, color:'#C5D400' },
+  east:    { cx:195, cy:230, color:'#AA88FF' }
+};
+var ringT = 0;
+
+function pulseRings() {
+  ringT = (ringT + 0.015) % 1;
+  Object.keys(ringData).forEach(function(k, i) {
+    var el = document.getElementById('ring-' + k);
+    if (!el) return;
+    var t = (ringT + i * 0.25) % 1;
+    var r = t * 45;
+    var op = Math.max(0, 0.7 - t * 0.7);
+    var baseR = parseInt(document.getElementById('dot-' + k).getAttribute('r')) || 6;
+    el.setAttribute('r',  baseR + r);
+    el.setAttribute('opacity', op);
+  });
+  requestAnimationFrame(pulseRings);
+}
+
+/* ═══════════════════════════════════════════
+   CLOCK
+═══════════════════════════════════════════ */
+function updateClock() {
+  var now = new Date();
+  var h = now.getHours().toString().padStart(2,'0');
+  var m = now.getMinutes().toString().padStart(2,'0');
+  var s = now.getSeconds().toString().padStart(2,'0');
+  document.getElementById('clock').textContent = h + ':' + m + ':' + s;
+}
+
+/* ═══════════════════════════════════════════
+   DNA PARTICLE BACKGROUND
+═══════════════════════════════════════════ */
+(function() {
+  var canvas = document.getElementById('dna-canvas');
+  var ctx    = canvas.getContext('2d');
+  var W, H, dots = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (var i = 0; i < 80; i++) {
+    dots.push({
+      x: Math.random() * 1920,
+      y: Math.random() * 1080,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r:  Math.random() * 2 + 1
+    });
+  }
+
+  function drawDNA() {
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach(function(d) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = W;
+      if (d.x > W) d.x = 0;
+      if (d.y < 0) d.y = H;
+      if (d.y > H) d.y = 0;
+    });
+    for (var i = 0; i < dots.length; i++) {
+      for (var j = i+1; j < dots.length; j++) {
+        var dx = dots[i].x - dots[j].x;
+        var dy = dots[i].y - dots[j].y;
+        var dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) {
+          ctx.strokeStyle = 'rgba(197,212,0,' + (0.06 * (1 - dist/120)) + ')';
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.stroke();
+        }
+      }
+      ctx.beginPath();
+      ctx.arc(dots[i].x, dots[i].y, dots[i].r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(197,212,0,0.15)';
+      ctx.fill();
+    }
+    requestAnimationFrame(drawDNA);
+  }
+  drawDNA();
+})();
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+// Clock
+setInterval(updateClock, 1000);
+updateClock();
+
+// Start animations
+animateFlow();
+pulseRings();
+
+// Load initial data
+if (USE_FIREBASE) {
+  refreshData();
+  setInterval(refreshData, REFRESH_MS);
+} else {
+  loadDemoData();
+  // Simulate new plays every 8s in demo mode
+  setInterval(function() {
+    var cities = ['north','central','south','east'];
+    var powers = ['solar','wind','hydro','storage','gas','vpp'];
+    var city   = cities[Math.floor(Math.random() * cities.length)];
+    var p1     = powers[Math.floor(Math.random() * powers.length)];
+    var p2     = powers.filter(function(x){ return x!==p1; })[Math.floor(Math.random()*5)];
+    var mw     = Math.round(Math.random() * 600 + 400);
+
+    state.total_mw    += mw;
+    state.total_plays += 1;
+    state.today_plays += 1;
+    state.city_counts[city]  = (state.city_counts[city]  || 0) + 1;
+    state.city_mw[city]      = (state.city_mw[city]      || 0) + mw;
+    var ckey = [p1,p2].sort().join('+');
+    state.combo_counts[ckey] = (state.combo_counts[ckey] || 0) + 1;
+    state.recent.unshift({ city:city, power1:p1, power2:p2, mw:mw });
+    if (state.recent.length > 5) state.recent.pop();
+
+    triggerFlash();
+    renderAll();
+  }, 8000);
+}
+</script>
+</body>
+</html>
